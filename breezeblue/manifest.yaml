@@ -2,6 +2,8 @@ version: 0.0.1
 type: plugin
 author: breezeblue-ai
 name: breezeblue
+tags:
+  - utilities
 label:
   en_US: BreezeBlue
 description:
