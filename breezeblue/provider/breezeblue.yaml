@@ -1,0 +1,78 @@
+provider: breezeblue
+label:
+  en_US: BreezeBlue
+background: "#E8F6FF"
+icon_small:
+  en_US: icon.png
+icon_large:
+  en_US: icon.png
+help:
+  title:
+    en_US: Get a BreezeBlue API key
+    zh_Hans: 获取 BreezeBlue API 密钥
+  url:
+    en_US: https://docs.breezeblue.ai/quickstart
+supported_model_types:
+  - tts
+configurate_methods:
+  - predefined-model
+models:
+  tts:
+    predefined:
+      - models/tts/*.yaml
+extra:
+  python:
+    provider_source: provider/breezeblue.py
+    model_sources:
+      - models/tts/tts.py
+provider_credential_schema:
+  credential_form_schemas:
+    - variable: breeze_api_key
+      label:
+        en_US: Breeze API key
+        zh_Hans: Breeze API 密钥
+      required: true
+      type: secret-input
+    - variable: voice_ids
+      label:
+        en_US: Allowed voice IDs
+        zh_Hans: 允许使用的音色 ID
+      type: text-input
+      required: false
+      placeholder:
+        en_US: Comma-separated, default first. Leave blank for public voices.
+        zh_Hans: 英文逗号分隔，首个为默认。留空使用公开音色。
+    - variable: language_code
+      label:
+        en_US: Output language code
+        zh_Hans: 合成语言代码
+      type: text-input
+      required: false
+      placeholder:
+        en_US: Two letters, e.g. ja for Japanese. Leave blank for automatic selection.
+        zh_Hans: 两位语言代码，例如日语 ja。留空自动选择。
+    - variable: instructions
+      label:
+        en_US: Speaking instructions
+        zh_Hans: 说话风格
+      type: text-input
+      required: false
+      placeholder:
+        en_US: Optional, in the same language as the text
+        zh_Hans: 可选，与合成文本使用相同语言
+    - variable: speed
+      label:
+        en_US: Speed (0.5–2.0)
+        zh_Hans: 语速（0.5–2.0）
+      type: text-input
+      required: false
+      placeholder:
+        en_US: "1.0"
+    - variable: volume
+      label:
+        en_US: Volume (0.01–2.0)
+        zh_Hans: 音量（0.01–2.0）
+      type: text-input
+      required: false
+      placeholder:
+        en_US: "1.0"
