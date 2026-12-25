@@ -30,7 +30,7 @@ plugins:
   models:
     - provider/breezeblue.yaml
 meta:
-  minimum_dify_version: "1.21.1"
+  minimum_dify_version: "1.17.0"
   version: 0.0.1
   arch:
     - amd64
